@@ -1,30 +1,71 @@
-# Immersive and Realistic Views — Alpha 0.4.4-alpha.2
+# Immersive and Realistic Views
+### A visual enhancement module for Foundry Virtual Tabletop
 
-Module ID: `immersive-and-realistic-views`.
+**Module ID:** `immersive-and-realistic-views`
 
-This release deliberately starts from the Alpha 0.4.2 implementation. It keeps the floating `ApplicationV2` side panel and the existing Realistic View / Immersive View / Darkness post-process instead of replacing them with a generic Dialog.
+## About the Project
 
-## Controls
-- Select one or more tokens, then open the eye tool in the Token scene controls.
-- The panel lists the selected tokens. With multiple selections, values from the first selected token are used as the starting profile and applied to all selected tokens.
-- Vision enabled, native Vision Mode, and native Vision Range update the actual TokenDocument.
-- Detection modes are enumerated from `CONFIG.Canvas.detectionModes`; the basic sight entry is left to Foundry.
-- Realistic View retains the token-anchored per-cell dissolve and adds a minimum-to-maximum pixel block size range.
-- The soft vision boundary has its own enable switch, inward width, and black opacity setting.
-- Immersive View and Darkness remain independent effects. Darkness retains onset and strength settings.
-- An additional Blur section is integrated into the existing settings layout (no tabs or navigation redesign). It adds configurable strength, blur radius, and fade distance, and remains inactive inside the selected tokens' nominal vision ranges.
-- The Echo option appears when the selected Vision Mode is Tremorsense. When enabled, it uses native `feelTremor` detection if available and renders an expanding visual pulse.
+Immersive and Realistic Views is a visual enhancement module for Foundry Virtual Tabletop. Its goal is to make exploration, character perception, and atmospheric scenes feel more immersive and believable during gameplay.
 
-## Important limitations
-- This is an experimental alpha. JavaScript syntax and package-level validation are checked, but this package has not been executed in the user's live Foundry VTT instance.
-- The post-process remains a screen-space effect and is not clipped to Foundry's exact wall-blocked vision polygon. The outside-range blur is radial around selected token vision ranges, not wall-aware; Foundry remains responsible for the authoritative vision/Fog of War rules.
-- Echo currently provides native Feel Tremor token detection where registered plus an expanding sonar-style pulse. Geometry-aware reflection from wall surfaces is not implemented yet.
-- Multi-selection bulk-applies the first selected token's IRV visual profile and the chosen native sight configuration to all selected tokens; it does not preserve different per-token profiles within that bulk operation.
-- The module does not change the How to be a Hero system files. It uses Foundry's token data and Canvas registries.
+In many tabletop roleplaying sessions, vision is handled primarily through simple lighting and visibility rules. While these systems work well mechanically, they do not always convey how a character actually experiences their surroundings.
 
-## Install
-1. Stop Foundry.
-2. Back up the current `Data/modules/immersive-and-realistic-views` folder.
-3. Replace it with the `immersive-and-realistic-views` folder from this ZIP, making sure `module.json` is not nested one folder too deep.
-4. Start Foundry, enable the module, select token(s), activate the Token controls and click the eye tool.
-5. Test on a duplicate scene before using it in a live session.
+This project aims to bridge that gap by introducing additional visual effects that simulate different ways of perceiving the world.
+
+Whether a character is struggling to see through darkness, relying on an enhanced sense of perception, or using tremorsense to detect movement nearby, the module provides additional visual feedback to help bring these experiences to life.
+
+The intention is not to replace Foundry's existing vision or lighting systems, but to build upon them and offer Game Masters and players more atmospheric possibilities.
+
+## Features
+
+### Realistic View
+
+Realistic View introduces visual effects that create a more natural representation of a character's field of vision.
+
+It includes a token-centred dissolve effect with configurable pixelation. The pixel block size can be adjusted between minimum and maximum values, allowing the visual effect to range from subtle distortion to a more pronounced loss of detail.
+
+An additional soft vision boundary can be enabled and configured independently. Its inward width and black opacity can be adjusted to create a gradual transition at the edge of a character's visible area.
+
+### Immersive View
+
+Immersive View adds another layer of visual atmosphere to the game. It operates independently of the Darkness effect, allowing different visual effects to be combined or used separately.
+
+### Darkness
+
+The Darkness effect provides additional control over how characters experience areas with limited visibility.
+
+Its onset and intensity can be configured independently, giving Game Masters more flexibility when creating dark, threatening, or visually restrictive environments.
+
+### Blur
+
+The Blur system introduces configurable visual distortion outside the selected tokens' normal vision ranges.
+
+Its settings include:
+- Blur strength.
+- Blur radius.
+- Fade distance.
+
+The effect gradually influences the surrounding screen while remaining inactive within the selected tokens' nominal vision ranges.
+
+This helps distinguish clearly visible surroundings from areas beyond a character's normal perception.
+
+### Native Vision and Detection Modes
+
+The module integrates with Foundry's existing token vision system.
+
+Users can configure:
+- Vision enabled or disabled.
+- Native Vision Mode.
+- Native Vision Range.
+- Available detection modes.
+
+Detection modes are retrieved directly from Foundry's detection mode registry. Foundry's basic sight handling remains under the control of the core system.
+
+Changes to vision settings are applied directly to the selected TokenDocuments.
+
+### Echo – Tremorsense
+
+When a selected token uses Tremorsense as its Vision Mode, an additional Echo option becomes available.
+
+When activated, Echo provides a visual pulse that expands outward from the token, creating a sonar-like representation of its surroundings.
+
+Where
