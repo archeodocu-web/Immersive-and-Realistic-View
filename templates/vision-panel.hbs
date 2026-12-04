@@ -119,6 +119,28 @@
           </div>
         </section>
 
+        <section class="irv-section blur-section">
+          <header class="irv-section-header"><i class="fa-solid fa-droplet"></i><span>{{localize "IRV.Panel.BlurTitle"}}</span></header>
+          <p class="irv-description">{{localize "IRV.Panel.BlurDescription"}}</p>
+          <label class="irv-toggle-row">
+            <input type="checkbox" name="blurEnabled" {{#if profile.blurEnabled}}checked{{/if}}>
+            <span>{{localize "IRV.Panel.EnableBlur"}}</span>
+          </label>
+          <div class="irv-slider-setting">
+            <div class="irv-slider-label"><label>{{localize "IRV.Panel.BlurStrength"}}</label><output data-output-value="blurStrength">{{profile.blurStrength}}%</output></div>
+            <input type="range" name="blurStrength" min="0" max="100" step="1" value="{{profile.blurStrength}}" data-output="blurStrength" data-suffix="%">
+          </div>
+          <div class="irv-slider-setting">
+            <div class="irv-slider-label"><label>{{localize "IRV.Panel.BlurRadius"}}</label><output data-output-value="blurRadius">{{profile.blurRadius}} px</output></div>
+            <input type="range" name="blurRadius" min="2" max="32" step="1" value="{{profile.blurRadius}}" data-output="blurRadius" data-suffix=" px">
+          </div>
+          <div class="irv-slider-setting">
+            <div class="irv-slider-label"><label>{{localize "IRV.Panel.BlurTransition"}}</label><output data-output-value="blurTransitionPercent">{{profile.blurTransitionPercent}}%</output></div>
+            <input type="range" name="blurTransitionPercent" min="1" max="100" step="1" value="{{profile.blurTransitionPercent}}" data-output="blurTransitionPercent" data-suffix="%">
+            <p class="irv-control-hint">{{localize "IRV.Panel.BlurTransitionHint"}}</p>
+          </div>
+        </section>
+
         <p class="irv-footer-note"><i class="fa-solid fa-circle-info"></i> {{localize "IRV.Panel.MultiTokenHint"}}</p>
         <footer class="irv-panel-footer">
           <button type="submit" class="irv-save-button"><i class="fa-solid fa-arrows-rotate"></i> {{localize "IRV.Panel.Apply"}}</button>

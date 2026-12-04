@@ -20,7 +20,11 @@ const DEFAULT_PROFILE = Object.freeze({
   transitionWidthPercent: 12,
   transitionOpacity: 100,
   echoEnabled: false,
-  echoStrength: 65
+  echoStrength: 65,
+  blurEnabled: false,
+  blurStrength: 75,
+  blurRadius: 12,
+  blurTransitionPercent: 20
 });
 
 export function getDefaultProfile() {
@@ -204,7 +208,11 @@ export class VisionPanel extends HandlebarsApplication {
       transitionWidthPercent: read("transitionWidthPercent", DEFAULT_PROFILE.transitionWidthPercent, 1, 75),
       transitionOpacity: read("transitionOpacity", DEFAULT_PROFILE.transitionOpacity, 10, 100),
       echoEnabled,
-      echoStrength: read("echoStrength", DEFAULT_PROFILE.echoStrength, 0, 100)
+      echoStrength: read("echoStrength", DEFAULT_PROFILE.echoStrength, 0, 100),
+      blurEnabled: Boolean(field("blurEnabled")?.checked),
+      blurStrength: read("blurStrength", DEFAULT_PROFILE.blurStrength, 0, 100),
+      blurRadius: read("blurRadius", DEFAULT_PROFILE.blurRadius, 2, 32),
+      blurTransitionPercent: read("blurTransitionPercent", DEFAULT_PROFILE.blurTransitionPercent, 1, 100)
     };
     if (profile.maxPixelSize < profile.minPixelSize) profile.maxPixelSize = profile.minPixelSize;
 

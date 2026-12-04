@@ -188,6 +188,10 @@ function updateFilter() {
   const boundaryOpacity = new Float32Array(MAX_TRACKED_TOKENS);
   const echoEnabled = new Float32Array(MAX_TRACKED_TOKENS);
   const echoStrength = new Float32Array(MAX_TRACKED_TOKENS);
+  const blurEnabled = new Float32Array(MAX_TRACKED_TOKENS);
+  const blurStrength = new Float32Array(MAX_TRACKED_TOKENS);
+  const blurRadius = new Float32Array(MAX_TRACKED_TOKENS);
+  const blurTransition = new Float32Array(MAX_TRACKED_TOKENS);
   let count = 0;
 
   for (const token of trackedTokens) {
@@ -201,7 +205,7 @@ function updateFilter() {
       && String(token.document?.sight?.visionMode ?? "").toLowerCase().includes("tremor");
 
     if (!profile.realisticEnabled && !profile.immersiveEnabled && !profile.darknessEnabled
-      && !profile.transitionEnabled && !echoModeActive) continue;
+      && !profile.transitionEnabled && !profile.blurEnabled && !echoModeActive) continue;
 
     const screenPosition = stage.toGlobal(token.center);
     positions[count * 2] = screenPosition.x / width;
@@ -224,6 +228,10 @@ function updateFilter() {
     boundaryOpacity[count] = Math.min(1, Math.max(0.10, Number(profile.transitionOpacity) / 100));
     echoEnabled[count] = echoModeActive ? 1 : 0;
     echoStrength[count] = Math.min(1, Math.max(0, Number(profile.echoStrength) / 100));
+    blurEnabled[count] = profile.blurEnabled ? 1 : 0;
+    blurStrength[count] = Math.min(1, Math.max(0, Number(profile.blurStrength) / 100));
+    blurRadius[count] = Math.min(32, Math.max(2, Number(profile.blurRadius) || 12));
+    blurTransition[count] = Math.min(1, Math.max(0.01, Number(profile.blurTransitionPercent) / 100));
     count++;
   }
 
@@ -238,6 +246,7 @@ function updateFilter() {
     minPixelSizes, maxPixelSizes, immersiveEnabled, immersiveStart,
     immersiveStrength, darknessEnabled, darknessStart, darknessStrength,
     boundaryEnabled, boundaryWidth, boundaryOpacity, echoEnabled, echoStrength,
+    blurEnabled, blurStrength, blurRadius, blurTransition,
     time: performance.now() / 1000,
     count, resolution: [width, height]
   });

@@ -52,5 +52,12 @@
   "IRV.Panel.FinePixelSize": "Feinpixelierung – kleinste Pixelblöcke",
   "IRV.Panel.CoarsePixelSize": "Grobpixelierung – größte Pixelblöcke",
   "IRV.Panel.PixelDissolve": "Verteilung des blockweisen Ausblendens",
-  "IRV.Panel.Apply": "Auf ausgewählte Charaktere anwenden"
+  "IRV.Panel.Apply": "Auf ausgewählte Charaktere anwenden",
+  "IRV.Panel.BlurTitle": "Blur – Unschärfe außerhalb der Sicht",
+  "IRV.Panel.BlurDescription": "Der Blur-Effekt zeichnet den Kartenbereich erst außerhalb der eingestellten Sichtreichweite weich. Innerhalb der Sichtreichweite bleibt das Bild scharf.",
+  "IRV.Panel.EnableBlur": "Blur außerhalb der Sichtreichweite aktivieren",
+  "IRV.Panel.BlurStrength": "Stärke der Unschärfe",
+  "IRV.Panel.BlurRadius": "Unschärferadius",
+  "IRV.Panel.BlurTransition": "Übergangsbreite außerhalb der Sichtgrenze",
+  "IRV.Panel.BlurTransitionHint": "Legt fest, über welche zusätzliche Strecke relativ zur Sichtreichweite die Unschärfe bis zur vollen Stärke zunimmt."
 }

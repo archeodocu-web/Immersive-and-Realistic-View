@@ -46,6 +46,7 @@
 .irv-section.immersive-section { border-left: 3px solid var(--irv-immersive); }
 .irv-section.range-section { border-left: 3px solid var(--irv-accent); }
 .irv-section.darkness-section { border-left: 3px solid #65758f; }
+.irv-section.blur-section { border-left: 3px solid #7f9ec4; }
 .darkness-section .irv-section-header { color: #aab8d0; }
 
 .irv-section-header {
@@ -178,6 +179,7 @@
 .irv-section.boundary-section { border-left: 3px solid #75a7ca; }
 .vision-section .irv-section-header { color: #e5b16f; }
 .boundary-section .irv-section-header { color: #9ac3df; }
+.blur-section .irv-section-header { color: #a9c5e8; }
 .irv-detection-list { margin-top: 12px; padding-top: 9px; border-top: 1px solid rgba(255,255,255,.12); }
 .irv-subheading { margin-bottom: 6px; color: #c9d3dc; font-weight: 700; font-size: .83rem; }
 .irv-detection-row { display: grid; grid-template-columns: minmax(0, 1fr) 78px; align-items: center; gap: 10px; margin: 5px 0; }

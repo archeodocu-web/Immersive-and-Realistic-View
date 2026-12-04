@@ -33,6 +33,10 @@ export class DistancePixelationFilter extends foundry.canvas.rendering.filters.A
       uBoundaryOpacity: new Float32Array(10),
       uEchoEnabled: new Float32Array(10),
       uEchoStrength: new Float32Array(10),
+      uBlurEnabled: new Float32Array(10),
+      uBlurStrength: new Float32Array(10),
+      uBlurRadius: new Float32Array(10),
+      uBlurTransition: new Float32Array(10),
       uTime: 0,
       uTokenCount: 0,
       uResolution: [window.innerWidth, window.innerHeight]
@@ -63,6 +67,10 @@ export class DistancePixelationFilter extends foundry.canvas.rendering.filters.A
       uniform float uBoundaryOpacity[MAX_TOKENS];
       uniform float uEchoEnabled[MAX_TOKENS];
       uniform float uEchoStrength[MAX_TOKENS];
+      uniform float uBlurEnabled[MAX_TOKENS];
+      uniform float uBlurStrength[MAX_TOKENS];
+      uniform float uBlurRadius[MAX_TOKENS];
+      uniform float uBlurTransition[MAX_TOKENS];
       uniform float uTime;
       uniform int uTokenCount;
       uniform vec2 uResolution;
@@ -99,6 +107,9 @@ export class DistancePixelationFilter extends foundry.canvas.rendering.filters.A
         float edgeDarkness = 0.0;
         bool hasBoundaryProfile = false;
         float echoAmount = 0.0;
+        float blurAmount = 0.0;
+        float blurRadius = 0.0;
+        bool insideAnyVisionRange = false;
 
         for (int i = 0; i < MAX_TOKENS; i++) {
           if (i >= uTokenCount) break;
@@ -108,6 +119,7 @@ export class DistancePixelationFilter extends foundry.canvas.rendering.filters.A
           vec2 tokenScreenPx = tokenPosition * resolution;
 
           float radialDistance = distance(uvCorrected, tokenPosition * aspect) / tokenRadius;
+          if (radialDistance <= 1.0) insideAnyVisionRange = true;
 
           if (uRealisticEnabled[i] > 0.5) {
             float sizeProgress = smoothstep(uRealisticStart[i], 1.0, radialDistance);
@@ -190,6 +202,18 @@ export class DistancePixelationFilter extends foundry.canvas.rendering.filters.A
             }
           }
 
+          // Blur is strictly outside the token's nominal vision radius. The
+          // transition starts at 1.0 (the range edge), never inside it.
+          if (uBlurEnabled[i] > 0.5) {
+            float transition = clamp(uBlurTransition[i], 0.01, 1.0);
+            float tokenBlur = smoothstep(1.0, 1.0 + transition, radialDistance)
+                           * clamp(uBlurStrength[i], 0.0, 1.0);
+            if (tokenBlur > blurAmount) {
+              blurAmount = tokenBlur;
+              blurRadius = clamp(uBlurRadius[i], 2.0, 32.0);
+            }
+          }
+
           // Echo presentation: a quiet, expanding sonar pulse. Native Feel Tremor
           // handles detection; wall-surface reflections are a later extension.
           if (uEchoEnabled[i] > 0.5) {
@@ -209,6 +233,26 @@ export class DistancePixelationFilter extends foundry.canvas.rendering.filters.A
           vec4 pixelated = mix(originalColor, pixelBlockColor, bestPixelMix);
           vec3 fadeToDark = pixelBlockColor.rgb * 0.045;
           resultColor.rgb = mix(pixelated.rgb, fadeToDark, bestDissolve);
+        }
+
+        // The selected tokens' vision ranges form a clear union. This also keeps
+        // an area sharp when it is outside one token's range but inside another's.
+        if (insideAnyVisionRange) blurAmount = 0.0;
+
+        // BLUR: apply a compact nine-tap screen-space blur only outside every
+        // selected token's nominal vision radius. No sample is blurred inside.
+        if (blurAmount > 0.001 && blurRadius > 0.0) {
+          vec2 blurStep = blurRadius / resolution;
+          vec4 blurredColor = originalColor * 0.24;
+          blurredColor += texture2D(uSampler, clamp(vTextureCoord + vec2( blurStep.x, 0.0), vec2(0.0), vec2(1.0))) * 0.12;
+          blurredColor += texture2D(uSampler, clamp(vTextureCoord + vec2(-blurStep.x, 0.0), vec2(0.0), vec2(1.0))) * 0.12;
+          blurredColor += texture2D(uSampler, clamp(vTextureCoord + vec2(0.0,  blurStep.y), vec2(0.0), vec2(1.0))) * 0.12;
+          blurredColor += texture2D(uSampler, clamp(vTextureCoord + vec2(0.0, -blurStep.y), vec2(0.0), vec2(1.0))) * 0.12;
+          blurredColor += texture2D(uSampler, clamp(vTextureCoord + blurStep * vec2( 0.7071,  0.7071), vec2(0.0), vec2(1.0))) * 0.07;
+          blurredColor += texture2D(uSampler, clamp(vTextureCoord + blurStep * vec2(-0.7071,  0.7071), vec2(0.0), vec2(1.0))) * 0.07;
+          blurredColor += texture2D(uSampler, clamp(vTextureCoord + blurStep * vec2( 0.7071, -0.7071), vec2(0.0), vec2(1.0))) * 0.07;
+          blurredColor += texture2D(uSampler, clamp(vTextureCoord + blurStep * vec2(-0.7071, -0.7071), vec2(0.0), vec2(1.0))) * 0.07;
+          resultColor.rgb = mix(resultColor.rgb, blurredColor.rgb, blurAmount);
         }
 
         // IMMERSIVE VIEW is independent and can be enabled without Realistic View.
@@ -265,14 +309,19 @@ export class DistancePixelationFilter extends foundry.canvas.rendering.filters.A
       boundaryWidth: new Float32Array(10),
       boundaryOpacity: new Float32Array(10),
       echoEnabled: new Float32Array(10),
-      echoStrength: new Float32Array(10)
+      echoStrength: new Float32Array(10),
+      blurEnabled: new Float32Array(10),
+      blurStrength: new Float32Array(10),
+      blurRadius: new Float32Array(10),
+      blurTransition: new Float32Array(10)
     };
   }
 
   update({ positions, radii, realisticEnabled, realisticStart, realisticTransition,
     minPixelSizes, maxPixelSizes, immersiveEnabled, immersiveStart, immersiveStrength,
     darknessEnabled, darknessStart, darknessStrength, boundaryEnabled, boundaryWidth,
-    boundaryOpacity, echoEnabled, echoStrength, time, count, resolution }) {
+    boundaryOpacity, echoEnabled, echoStrength, blurEnabled, blurStrength,
+    blurRadius, blurTransition, time, count, resolution }) {
     this._positionBuffer.fill(0);
     this._positionBuffer.set(positions.subarray(0, this._positionBuffer.length));
     this.uniforms.uTokenPos = this._positionBuffer;
@@ -294,7 +343,11 @@ export class DistancePixelationFilter extends foundry.canvas.rendering.filters.A
       boundaryWidth: "uBoundaryWidth",
       boundaryOpacity: "uBoundaryOpacity",
       echoEnabled: "uEchoEnabled",
-      echoStrength: "uEchoStrength"
+      echoStrength: "uEchoStrength",
+      blurEnabled: "uBlurEnabled",
+      blurStrength: "uBlurStrength",
+      blurRadius: "uBlurRadius",
+      blurTransition: "uBlurTransition"
     };
 
     for (const [key, uniform] of Object.entries(values)) {

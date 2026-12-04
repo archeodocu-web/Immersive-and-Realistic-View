@@ -52,5 +52,12 @@
   "IRV.Panel.FinePixelSize": "Fine pixelation – smallest blocks",
   "IRV.Panel.CoarsePixelSize": "Coarse pixelation – largest blocks",
   "IRV.Panel.PixelDissolve": "Staggered block fade spread",
-  "IRV.Panel.Apply": "Apply to selected characters"
+  "IRV.Panel.Apply": "Apply to selected characters",
+  "IRV.Panel.BlurTitle": "Blur – beyond vision range",
+  "IRV.Panel.BlurDescription": "Softens the map only beyond the configured vision range. The image remains sharp inside the vision range.",
+  "IRV.Panel.EnableBlur": "Enable blur outside vision range",
+  "IRV.Panel.BlurStrength": "Blur strength",
+  "IRV.Panel.BlurRadius": "Blur radius",
+  "IRV.Panel.BlurTransition": "Transition width beyond the vision edge",
+  "IRV.Panel.BlurTransitionHint": "Sets the additional distance, relative to the vision range, over which the blur reaches full strength."
 }

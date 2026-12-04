@@ -1,3 +1,9 @@
+## 0.4.4-alpha.2
+- Kept the existing settings panel layout and removed the separate tab navigation.
+- Integrated the Blur controls as one additional section in the existing panel.
+- Retained configurable blur strength, blur radius, and fade distance beyond the vision edge.
+- The union of selected tokens' nominal vision ranges remains sharp.
+
 ## 0.4.3-alpha.1
 - Rebased on the Alpha 0.4.2 `ApplicationV2` panel and retained the floating translucent window style.
 - Added native Foundry vision enable/range/mode controls using TokenDocument updates and `updateVisionMode`.

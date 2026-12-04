@@ -1,8 +1,8 @@
 {
   "id": "immersive-and-realistic-views",
   "title": "Immersive and Realistic Views",
-  "description": "Restores the Alpha 0.4.x translucent side panel and extends it with native Foundry vision controls, multi-token editing, a configurable vision-edge transition, and preserved visual filters.",
-  "version": "0.4.3-alpha.1",
+  "description": "Adds a configurable outside-vision blur section to the existing vision controls, alongside the existing vision-edge and visual effects.",
+  "version": "0.4.4-alpha.2",
   "authors": [
     {
       "name": "Immersive and Realistic Views contributors"
