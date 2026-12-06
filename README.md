@@ -68,4 +68,6 @@ When a selected token uses Tremorsense as its Vision Mode, an additional Echo op
 
 When activated, Echo provides a visual pulse that expands outward from the token, creating a sonar-like representation of its surroundings.
 
-Where
+
+<img width="3440" height="1440" alt="grafik" src="https://github.com/user-attachments/assets/0f477f8c-7474-42dc-b551-fd7432e675c3" />
+
