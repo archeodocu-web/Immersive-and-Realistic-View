@@ -1,3 +1,13 @@
+## 0.4.5-alpha.2
+- Fixed wall-echo rendering across PixiJS Graphics API variants used by Foundry releases.
+- Uses `stroke(style)` on PixiJS 8 and falls back to `lineStyle(width, color, alpha)` on older PixiJS versions.
+- Avoids chaining Graphics path methods, preventing the `lineTo(...).stroke is not a function` runtime error.
+
+## 0.4.5-alpha.1
+- Added automatic wall-contour echoes for blinded tokens with active native Feel Tremor detection or a Tremorsense Vision Mode.
+- Wall segments are clipped to the relevant Tremorsense radius and rendered as subdued, pulsing cyan outlines.
+- The overlay updates with token movement and scene wall changes without modifying native vision or Fog of War.
+
 ## 0.4.4-alpha.2
 - Kept the existing settings panel layout and removed the separate tab navigation.
 - Integrated the Blur controls as one additional section in the existing panel.
@@ -20,6 +30,15 @@
 - Clarified that the radial darkness post-process is not yet clipped to wall-blocked visibility polygons and does not replace Foundry Fog of War.
 
 # Changelog
+
+## 0.4.5-alpha.3
+- Added live wall-profile recognition using Foundry V14 `WallDocument.getWallCategory()` and current document data.
+- Distinguishes normal, terrain, invisible, ethereal, blank, window, door, and secret-door wall categories.
+- Distinguishes closed, open, and locked doors with separate Tremorsense echo signatures; open doors show their threshold/jambs.
+- Windows return a double glass-like contour; secret doors retain an ordinary-wall signature until discovered.
+- Redraws wall echoes immediately on `createWall`, `updateWall`, and `deleteWall`, in addition to the live ticker refresh.
+- Reads wall properties on each update so door state and wall type are not cached.
+
 
 ## 0.4.1-alpha.1
 - Reworked Realistic View from a continuous radial pixelation blend to a token-anchored pixel-cell dissolve.

@@ -42,7 +42,7 @@
   "IRV.Panel.DetectionModes": "Zusätzliche native Erkennungsmodi",
   "IRV.Panel.DetectionRange": "Reichweite des Erkennungsmodus",
   "IRV.Panel.EchoEnabled": "Echo-Reflexionssicht aktivieren",
-  "IRV.Panel.EchoDescription": "Aktiviert zusätzlich Foundrys Feel-Tremor-Erkennung und eine sichtbare Echo-Welle. Die Darstellung echter Wandreflexionen wird weiterentwickelt.",
+  "IRV.Panel.EchoDescription": "Aktive Tremorsense zeigt Wandumrisse innerhalb der Reichweite. Wandarten werden unterschiedlich dargestellt; Fenster erhalten eine doppelte Glaskontur, Türen unterscheiden zwischen offen, geschlossen und verschlossen. Änderungen an Wänden und Türen werden sofort übernommen.",
   "IRV.Panel.EchoStrength": "Stärke der Echo-Welle",
   "IRV.Panel.BoundaryTitle": "Weiche Vision-Übergangsschwelle",
   "IRV.Panel.BoundaryEnabled": "Weichen Übergang aktivieren",

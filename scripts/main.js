@@ -1,5 +1,6 @@
 import { DistancePixelationFilter } from "./filters/distance-pixelation.js";
 import { VisionPanel, getDefaultProfile } from "./apps/vision-panel.js";
+import { WallReflectionRenderer } from "./wall-reflections.js";
 
 const MODULE_ID = "immersive-and-realistic-views";
 const FLAG_KEY = "visionProfile";
@@ -11,6 +12,7 @@ let ticker = null;
 let frameCount = 0;
 let trackedTokens = [];
 let visionPanel = null;
+let wallReflectionRenderer = null;
 const warnings = new Set();
 
 function registerStoredDefaults() {
@@ -59,13 +61,17 @@ Hooks.on("getSceneControlButtons", controls => {
 
 Hooks.on("canvasReady", () => {
   installFilter();
+  wallReflectionRenderer = new WallReflectionRenderer();
   startTicker();
   refreshTrackedTokens();
+  wallReflectionRenderer.update(trackedTokens);
 });
 
 Hooks.on("canvasTearDown", () => {
   stopTicker();
   removeFilter();
+  wallReflectionRenderer?.destroy();
+  wallReflectionRenderer = null;
   trackedTokens = [];
   visionPanel?.close();
   visionPanel = null;
@@ -73,6 +79,7 @@ Hooks.on("canvasTearDown", () => {
 
 Hooks.on("controlToken", () => {
   refreshTrackedTokens();
+  wallReflectionRenderer?.update(trackedTokens);
   if (visionPanel?.rendered) visionPanel.render();
 });
 Hooks.on("updateToken", () => refreshTrackedTokens());
@@ -80,6 +87,12 @@ Hooks.on("createToken", () => refreshTrackedTokens());
 Hooks.on("deleteToken", () => refreshTrackedTokens());
 Hooks.on("updateScene", () => refreshTrackedTokens());
 Hooks.on("irvTokenVisionUpdated", () => refreshTrackedTokens());
+// Wall state is mutable during play: edits, door toggles, lock changes, and
+// wall creation/deletion should redraw immediately instead of waiting for the
+// periodic animation ticker refresh.
+Hooks.on("updateWall", () => refreshWallEchoes());
+Hooks.on("createWall", () => refreshWallEchoes());
+Hooks.on("deleteWall", () => refreshWallEchoes());
 
 function toggleVisionPanel() {
   if (visionPanel?.rendered) {
@@ -119,7 +132,7 @@ function removeFilter() {
 
 function startTicker() {
   const appTicker = canvas?.app?.ticker;
-  if (!appTicker || !filter) return;
+  if (!appTicker || (!filter && !wallReflectionRenderer)) return;
   appTicker.remove(updateFilter);
   appTicker.add(updateFilter);
   ticker = appTicker;
@@ -137,14 +150,23 @@ function refreshTrackedTokens() {
     .slice(0, MAX_TRACKED_TOKENS);
 }
 
+function refreshWallEchoes() {
+  if (!canvas?.ready || !wallReflectionRenderer) return;
+  refreshTrackedTokens();
+  wallReflectionRenderer.update(trackedTokens);
+}
+
 function updateFilter() {
-  if (!filter || !canvas?.ready) return;
+  if (!canvas?.ready) return;
 
   frameCount++;
   if (frameCount >= UPDATE_LOGIC_EVERY_FRAMES) {
     frameCount = 0;
     refreshTrackedTokens();
+    wallReflectionRenderer?.update(trackedTokens);
   }
+
+  if (!filter) return;
 
   if (trackedTokens.length === 0) {
     filter.enabled = false;

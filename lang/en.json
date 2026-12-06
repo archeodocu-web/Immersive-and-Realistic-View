@@ -42,7 +42,7 @@
   "IRV.Panel.DetectionModes": "Additional native detection modes",
   "IRV.Panel.DetectionRange": "Detection mode range",
   "IRV.Panel.EchoEnabled": "Enable echo-reflection vision",
-  "IRV.Panel.EchoDescription": "Also enables Foundry's Feel Tremor detection and a visible echo pulse. True wall reflections remain under development.",
+  "IRV.Panel.EchoDescription": "Active Tremorsense reveals wall contours within range. Wall categories use distinct echo styles; windows receive a double glass contour, and doors distinguish open, closed, and locked states. Wall and door changes are reflected immediately.",
   "IRV.Panel.EchoStrength": "Echo pulse strength",
   "IRV.Panel.BoundaryTitle": "Soft vision boundary",
   "IRV.Panel.BoundaryEnabled": "Enable soft transition",
