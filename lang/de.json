@@ -59,5 +59,6 @@
   "IRV.Panel.BlurStrength": "Stärke der Unschärfe",
   "IRV.Panel.BlurRadius": "Unschärferadius",
   "IRV.Panel.BlurTransition": "Übergangsbreite außerhalb der Sichtgrenze",
-  "IRV.Panel.BlurTransitionHint": "Legt fest, über welche zusätzliche Strecke relativ zur Sichtreichweite die Unschärfe bis zur vollen Stärke zunimmt."
+  "IRV.Panel.BlurTransitionHint": "Legt fest, über welche zusätzliche Strecke relativ zur Sichtreichweite die Unschärfe bis zur vollen Stärke zunimmt.",
+  "IRV.Panel.BoundaryOpacityHint": "Wenn Darkness ebenfalls aktiv ist, gilt dieser Wert als Anteil der eingestellten Darkness-Stärke. 100 % erreicht also genau die dort festgelegte Dunkelheit, statt den Außenbereich automatisch vollständig schwarz zu machen."
 }

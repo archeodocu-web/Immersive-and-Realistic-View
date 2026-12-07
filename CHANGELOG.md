@@ -1,3 +1,9 @@
+## 0.4.5-alpha.4
+- Fixed the interaction between the soft vision boundary and Darkness: when both are enabled, boundary opacity is applied relative to the configured Darkness strength, so the boundary no longer forces the entire outside area to black.
+- Kept the Darkness strength as the target level beyond the vision edge while the boundary width controls the fade approaching it.
+- Serialized settings writes to prevent rapid slider or checkbox changes from completing out of order and overwriting a newer token profile.
+- Added German and English help text describing the combined behavior.
+
 ## 0.4.5-alpha.2
 - Fixed wall-echo rendering across PixiJS Graphics API variants used by Foundry releases.
 - Uses `stroke(style)` on PixiJS 8 and falls back to `lineStyle(width, color, alpha)` on older PixiJS versions.

@@ -6,7 +6,7 @@ const manifest = JSON.parse(read("module.json"));
 const en = JSON.parse(read("lang/en.json"));
 const de = JSON.parse(read("lang/de.json"));
 assert.equal(manifest.id, "immersive-and-realistic-views");
-assert.equal(manifest.version, "0.4.5-alpha.3");
+assert.equal(manifest.version, "0.4.5-alpha.4");
 assert.equal(manifest.compatibility.minimum, "14");
 assert.deepEqual(Object.keys(en).sort(), Object.keys(de).sort(), "Localization keys must match");
 for (const file of [...manifest.esmodules, ...manifest.styles, "templates/vision-panel.hbs", "scripts/apps/vision-panel.js", "scripts/filters/distance-pixelation.js", "scripts/wall-reflections.js"]) {
@@ -32,6 +32,13 @@ assert.match(template, /name="minPixelSize"/);
 assert.match(template, /name="maxPixelSize"/);
 assert.match(template, /name="darknessStrength"/);
 assert.match(shader, /uBoundaryOpacity/);
+assert.match(shader, /boundaryOpacity \*= clamp\(uDarknessStrength\[i\], 0\.0, 1\.0\)/,
+  "when both effects are enabled, the soft boundary must be limited by the configured Darkness strength");
+assert.match(shader, /With Darkness disabled, the boundary retains its standalone opacity/);
+assert.match(app, /#applyQueue = Promise\.resolve\(\)/,
+  "vision-profile writes must be serialized to avoid out-of-order async updates");
+assert.match(app, /#applyChangesNow\(form, showNotification\)/);
+assert.match(template, /IRV\.Panel\.BoundaryOpacityHint/);
 assert.match(shader, /uEchoEnabled/);
 assert.match(shader, /uMinPixelSizes/);
 assert.match(shader, /irvHash/);
@@ -185,4 +192,4 @@ assert.equal(parent.children.length, 0);
 
 delete globalThis.PIXI;
 delete globalThis.canvas;
-console.log("IRV Alpha 0.4.5-alpha.3 package structure, wall categories, live door states, wall-change hooks, PixiJS 7/8 wall-echo rendering, and localization validated.");
+console.log("IRV Alpha 0.4.5-alpha.4 package structure, wall categories, live door states, wall-change hooks, PixiJS 7/8 wall-echo rendering, and localization validated.");

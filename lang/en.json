@@ -59,5 +59,6 @@
   "IRV.Panel.BlurStrength": "Blur strength",
   "IRV.Panel.BlurRadius": "Blur radius",
   "IRV.Panel.BlurTransition": "Transition width beyond the vision edge",
-  "IRV.Panel.BlurTransitionHint": "Sets the additional distance, relative to the vision range, over which the blur reaches full strength."
+  "IRV.Panel.BlurTransitionHint": "Sets the additional distance, relative to the vision range, over which the blur reaches full strength.",
+  "IRV.Panel.BoundaryOpacityHint": "When Darkness is enabled as well, this value is a fraction of the configured Darkness strength. 100% therefore reaches the selected outside-darkness level instead of automatically making the entire outside area black."
 }

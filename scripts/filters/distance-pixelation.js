@@ -188,12 +188,22 @@ export class DistancePixelationFilter extends foundry.canvas.rendering.filters.A
           }
 
           // Soft vision boundary: the fade starts inside the native vision
-          // radius, reaches the configured black opacity at the edge, and
-          // continues at that level outside. Darkness can independently deepen it.
+          // radius and reaches its target at the edge. When Darkness is active,
+          // its configured strength is the target level beyond the edge.
           if (uBoundaryEnabled[i] > 0.5) {
             float width = clamp(uBoundaryWidth[i], 0.01, 0.75);
-            float fade = smoothstep(1.0 - width, 1.0, radialDistance)
-                       * clamp(uBoundaryOpacity[i], 0.10, 1.0);
+            float boundaryOpacity = clamp(uBoundaryOpacity[i], 0.10, 1.0);
+
+            // When Darkness is active too, treat boundary opacity as a fraction
+            // of the configured Darkness strength. This keeps the soft edge
+            // independent from the absolute outside-darkness level: a 100% edge
+            // opacity reaches the Darkness target, not unconditional black.
+            // With Darkness disabled, the boundary retains its standalone opacity.
+            if (uDarknessEnabled[i] > 0.5) {
+              boundaryOpacity *= clamp(uDarknessStrength[i], 0.0, 1.0);
+            }
+
+            float fade = smoothstep(1.0 - width, 1.0, radialDistance) * boundaryOpacity;
             if (!hasBoundaryProfile) {
               edgeDarkness = fade;
               hasBoundaryProfile = true;

@@ -88,6 +88,11 @@ function clampNumber(value, fallback, min, max) {
 }
 
 export class VisionPanel extends HandlebarsApplication {
+  // Settings controls can fire several async document updates in quick
+  // succession. Serialize them so an older update cannot finish after and
+  // overwrite a newer profile.
+  #applyQueue = Promise.resolve();
+
   static DEFAULT_OPTIONS = {
     id: `${MODULE_ID}-vision-panel`,
     classes: ["irv-vision-panel"],
@@ -171,7 +176,20 @@ export class VisionPanel extends HandlebarsApplication {
     });
   }
 
-  async #applyChanges(form, showNotification) {
+  #applyChanges(form, showNotification) {
+    const operation = this.#applyQueue
+      .catch(error => {
+        console.error(`${MODULE_ID} | Previous vision update failed.`, error);
+      })
+      .then(() => this.#applyChangesNow(form, showNotification));
+    this.#applyQueue = operation.catch(error => {
+      console.error(`${MODULE_ID} | Could not apply vision settings.`, error);
+      ui.notifications.error(game.i18n.localize("IRV.Panel.SaveFailed"));
+    });
+    return this.#applyQueue;
+  }
+
+  async #applyChangesNow(form, showNotification) {
     const controlled = [...(canvas.tokens?.controlled ?? [])];
     if (!controlled.length) {
       ui.notifications.warn(game.i18n.localize("IRV.Panel.SelectOneToken"));

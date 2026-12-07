@@ -2,7 +2,7 @@
   "id": "immersive-and-realistic-views",
   "title": "Immersive and Realistic Views",
   "description": "Adds configurable vision presentation effects and dynamic wall-category, window, and door-state echo outlines for blinded tokens with active Tremorsense.",
-  "version": "0.4.5-alpha.3",
+  "version": "0.4.5-alpha.4",
   "authors": [
     {
       "name": "Immersive and Realistic Views contributors"
